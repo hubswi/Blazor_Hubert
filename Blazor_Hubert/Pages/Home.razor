@@ -1,0 +1,149 @@
+﻿@page "/"
+
+<div class="@darkModeClass" style="min-height: 100vh; background-color: var(--bg); color: var(--text); transition: background-color 0.3s ease;">
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo-area">
+                    <img src="pizza.png" alt="Logo Pizzerii" class="logo-img">
+                    <div class="logo-text">
+                        <h1>BELLA <span class="highlight">ITALIA</span></h1>
+                        <small>AUTENTYCZNA PIZZERIA</small>
+                    </div>
+                </div>
+
+               
+                <button class="theme-btn" @onclick="ToggleTheme">
+                    @(isDarkMode ? "☀️" : "🌙")
+                </button>
+
+                <div class="student-badge">
+                    <strong>Hubert Świerczyński</strong>
+                    <span>nr albumu: 126041</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="menu-list">
+                    <a href="#start" class="nav-item active">START</a>
+                    <a href="#onas" class="nav-item">O NAS</a>
+                    <a href="#lokalizacje" class="nav-item">LOKALIZACJE</a>
+                    <a href="#menu" class="nav-item">MENU</a>
+                </div>
+                <div class="cta-static">ZAMÓW DO DOMU</div>
+            </div>
+        </div>
+    </nav>
+
+
+    <section id="start" class="hero-banner">
+        <div class="container">
+            <div class="hero-box">
+                <h2>SMAK SŁONECZNEJ ITALII</h2>
+                <p>Odkryj tajemnicę ciasta dojrzewającego 24 godziny z najświeższych polskich składników.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <main id="onas" class="page-main">
+        <div class="container">
+            <div class="main-grid">
+
+                <aside id="lokalizacje" class="sidebar">
+                    <div class="card card-dark">
+                        <h3>NASZE LOKALIZACJE</h3>
+                        <div class="location">
+                            <p><strong>Łódź</strong><br>ul. Włoska 15</p>
+                        </div>
+                        <div class="location">
+                            <p><strong>Warszawa</strong><br>ul. Neapolitańska 3</p>
+                        </div>
+                    </div>
+
+                    <div class="card card-accent">
+                        <h3>PROMOCJA DNIA</h3>
+                        <div class="promo-info">
+                            <h4>STUDENCKI WTOREK</h4>
+                            <p>Pokaż legitymację i odbierz drugą Margheritę za symboliczne 10 zł!</p>
+                        </div>
+                    </div>
+                </aside>
+
+                
+                <article id="menu" class="content-area">
+                    <div class="article-card">
+                        <header class="article-header">
+                            <span class="subtitle">Tradycja od 1998 roku</span>
+                            <h2>PASJA, RODZINA I PIZZA</h2>
+                        </header>
+
+                        <div class="main-image">
+                            <img src="piec.png" alt="piec opalany drewnem" class="responsive-img">
+                        </div>
+
+                        <div class="article-body">
+                            <p>Nasza przygoda rozpoczęła się w <strong>1998 roku</strong>. Z miłości do autentycznej włoskiej kuchni postanowiliśmy otworzyć mały, rodzinny lokal w sercu miasta.</p>
+
+                            <p>Co nas wyróżnia? Przede wszystkim rzemieślnicze podejście. Używamy wyłącznie mąki typu 00, a każda pizza pieczona jest w tradycyjnym piecu dębowym.</p>
+
+                            <div class="quote-box">
+                                "Włoska kuchnia to nie tylko jedzenie, to styl życia."
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h4>Pizzeria Bella Italia</h4>
+                    <p>
+                        Szablon strony internetowej zrealizowanej na potrzeby zajęć z przedmiotu
+                        "Wybrane Środowiska Programowania".
+                    </p>
+                    <p>Szablon prezentuje podstawowe zagadnienia z zakresu HTML oraz CSS.</p>
+                </div>
+                <div class="footer-details">
+                    <div class="footer-info-item">
+                        <strong>Autor:</strong>
+                        <span>Hubert Świerczyński</span>
+                    </div>
+                    <div class="footer-info-item">
+                        <strong>Technologie:</strong>
+                        <span>HTML5 / CSS / Blazor WASM</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                &copy; 2026 Hubert Świerczyński
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+@code {
+    
+    private bool isDarkMode = false;
+
+    
+    private string darkModeClass => isDarkMode ? "dark" : "";
+
+   
+    private void ToggleTheme()
+    {
+        isDarkMode = !isDarkMode;
+    }
+}
